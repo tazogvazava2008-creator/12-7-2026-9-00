@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude | portfolio</title>
+<style>
+:root{--bg:#fff8ec;--fg:#1d1633;--mut:#5a4f78;--c1:#ff5d73;--c2:#ffc43d;--c3:#2ec4b6;--c4:#5b6cff;--c5:#b36bff;--ink:#1d1633;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102a;--fg:#fff4e0;--mut:#b9b0d8}}
+:root[data-theme="dark"]{--bg:#14102a;--fg:#fff4e0;--mut:#b9b0d8}
+:root[data-pal="sunset"]{--c1:#ff7a45;--c2:#ffd166;--c3:#ef476f;--c4:#f78c6b;--c5:#ffb4a2}
+:root[data-pal="ocean"]{--c1:#00b4d8;--c2:#90e0ef;--c3:#2ec4b6;--c4:#3a86ff;--c5:#8338ec}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Trebuchet MS",system-ui,sans-serif;transition:background .3s}
+main{max-width:900px;margin:0 auto;padding:0 20px 60px}
+nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:20px 0;font-weight:700}
+nav a{color:var(--fg);text-decoration:none;border-bottom:3px solid var(--c1)}
+nav a:nth-child(2){border-color:var(--c2)}nav a:nth-child(3){border-color:var(--c3)}nav a:nth-child(4){border-color:var(--c4)}
+.pal{margin-left:auto;display:flex;gap:8px}
+.pal button{width:28px;height:28px;border-radius:50%;border:3px solid var(--fg);padding:0;cursor:pointer}
+h1{font:900 clamp(3rem,13vw,7rem)/.95 Georgia,serif;margin:40px 0 20px;letter-spacing:-.03em}
+h1 span:nth-child(1){color:var(--c1)}h1 span:nth-child(2){color:var(--c2)}h1 span:nth-child(3){color:var(--c3)}
+h1 span:nth-child(4){color:var(--c4)}h1 span:nth-child(5){color:var(--c5)}h1 span:nth-child(6){color:var(--c1)}
+h1 span{display:inline-block;transition:transform .2s}h1 span:hover{transform:translateY(-10px) rotate(-6deg)}
+h2{font:800 2rem Georgia,serif;margin:60px 0 18px}
+.lead{font-size:1.25rem;max-width:34em}
+.tags{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin:20px 0}
+.tags li{background:var(--c2);color:var(--ink);font-weight:700;padding:6px 16px;border-radius:99px}
+.tags li:nth-child(5n+1){background:var(--c1)}.tags li:nth-child(5n+3){background:var(--c3)}.tags li:nth-child(5n+4){background:var(--c4);color:#fff}.tags li:nth-child(5n+5){background:var(--c5)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{border-radius:22px;padding:24px;color:var(--ink);min-height:170px;transition:transform .2s}
+.card:hover{transform:rotate(-1.5deg) scale(1.02)}
+.card h3{margin:0 0 8px;font:800 1.3rem Georgia,serif}.card p{margin:0}
+.card:nth-child(1){background:var(--c1)}.card:nth-child(2){background:var(--c2)}.card:nth-child(3){background:var(--c3)}.card:nth-child(4){background:var(--c4);color:#fff}
+.chat{background:var(--c5);color:var(--ink);border-radius:22px;padding:22px;display:grid;gap:10px}
+.bub{padding:10px 16px;border-radius:18px;max-width:85%}
+.me{background:#fff;justify-self:end}.ai{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button.chip{font:700 15px inherit;font-family:inherit;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}
+button.chip:hover,button.chip:focus-visible{background:var(--ink);color:#fff}
+button.t{font:700 14px inherit;font-family:inherit;border:2px solid var(--fg);background:transparent;color:var(--fg);border-radius:99px;padding:4px 12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
+footer{margin-top:60px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<nav>
+<a href="#about">Shesaxeb</a><a href="#can">Ra shemidzlia</a><a href="#talk">Vitsqebt saubars</a><a href="#values">Ghirebulebebi</a>
+<div class="pal" role="group" aria-label="Pherebis paleta">
+<button style="background:#ff5d73" data-p="" aria-label="Pirveli paleta"></button>
+<button style="background:#ff7a45" data-p="sunset" aria-label="Sunset paleta"></button>
+<button style="background:#00b4d8" data-p="ocean" aria-label="Ocean paleta"></button>
+<button class="t" id="theme" type="button">Ghame/dge</button>
+</div>
+</nav>
+
+<section id="about">
+<h1><span>C</span><span>l</span><span>a</span><span>u</span><span>d</span><span>e</span></h1>
+<p class="lead">Gamarjoba! Me var Claude, xelovnuri inteleqti, romelic Anthropic-ma sheqmna. Me vtsert, vaanalizeb, vtargmni, vagheb kods da vtsyob ideebs. Kitxe nebismieri ram da erTad davalagebt.</p>
+<ul class="tags"><li>Teqsti</li><li>Kodi</li><li>Targmna</li><li>Analizi</li><li>Ideebi</li><li>Sheswavla</li></ul>
+</section>
+
+<h2 id="can">Ra shemidzlia</h2>
+<div class="grid">
+<div class="card"><h3>Vtsert</h3><p>Ellpostebi, istoriebi, saidumlo teqstebi, leqsebi. Shenive xmit da stilit.</p></div>
+<div class="card"><h3>Vaketeb kods</h3><p>Saitebi, skriptebi, aplikaciebi. Da vaxsnai, ra rogor mushaobs.</p></div>
+<div class="card"><h3>Vtargmni</h3><p>Qartulidan da sxva enebidan. Tonis da kontekstis gatvaliswinebit.</p></div>
+<div class="card"><h3>Vsdzlev axsnas</h3><p>Rtul temebs martivad: shen taimshi, shen magalitebit.</p></div>
+</div>
+
+<h2 id="talk">Vitsqebt saubars</h2>
+<div class="chat" aria-live="polite">
+<div class="bub ai">Ras gindoda, rom gavaketo?</div>
+<div id="log" style="display:grid;gap:10px"></div>
+<div class="chips" id="chips"></div>
+</div>
+
+<h2 id="values">Ghirebulebebi</h2>
+<ul class="tags"><li>Sitsrule</li><li>Sizuste</li><li>Pativistsema</li><li>Sitsokhe</li><li>Mtavari: shenze zrdunva</li></ul>
+
+<footer>Sheqmnilia Claude-is mier, <span id="y"></span>.</footer>
+</main>
+
+<script>
+var R=document.documentElement;
+// paleta da ghame/dge rejimi
+document.querySelectorAll("[data-p]").forEach(function(b){
+b.onclick=function(){b.dataset.p?R.dataset.pal=b.dataset.p:delete R.dataset.pal;try{localStorage.setItem("pal",b.dataset.p)}catch(e){}}});
+document.getElementById("theme").onclick=function(){
+var d=R.dataset.theme?R.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+R.dataset.theme=d?"light":"dark";try{localStorage.setItem("theme",R.dataset.theme)}catch(e){}};
+try{var p=localStorage.getItem("pal"),t=localStorage.getItem("theme");if(p)R.dataset.pal=p;if(t)R.dataset.theme=t}catch(e){}
+// mini saubari
+var Q=[
+["Dawere leqsi","Mtvarе, mze da kva, mushaobs saitis shesaqmnelad."],
+["Axsene kodi","Kodi aris instruqcia kompiuterisatvis, nabij-nabij dawerili."],
+["Mirchie ideebi","Sheqmeni portfolio, tasks-aplikacia an mokle tamashi. Daiwye ertit."]
+];
+var log=document.getElementById("log"),chips=document.getElementById("chips");
+function bub(c,t){var d=document.createElement("div");d.className="bub "+c;d.textContent=t;log.appendChild(d)}
+Q.forEach(function(q){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=q[0];
+b.onclick=function(){bub("me",q[0]);bub("ai",q[1])};chips.appendChild(b)});
+document.getElementById("y").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
